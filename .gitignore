@@ -1,0 +1,8 @@
+config/**
+!.env.example
+!config/piguild.config.example.json
+pi-config/agent/**
+!pi-config/agent/settings.example.json
+workspace
+
+**/.env

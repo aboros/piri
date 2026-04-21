@@ -1,0 +1,34 @@
+{
+  "discordToken": "ENV:PIGUILD_DISCORD_TOKEN",
+  "allowedGuildIds": ["YOUR-GUILD-ID", "ANOTHER-GUILD-ID"],
+  "guildWorkspaces": {
+    "GUILD-ID": "/workspace"
+  },
+  "defaultWorkspace": "/workspace",
+  "perChannelWorkspaces": "off",
+  "perChannelWorkspaceBase": "/workspace",
+  "allowDm": false,
+  "statePath": "/app/config/piguild.state.json",
+  "trigger": {
+    "mention": true,
+    "allowedChannelIds": ["YOUR-CHANNEL-ID"]
+  },
+  "access": {
+    "ownerUserId": "YOUR-DISCORD-USER-ID",
+    "allowedRoleNames": ["@everyone"],
+    "allowedUserIds": [],
+    "blockedPathPatterns": [".env", ".env.*", "*.pem", "*.key", "id_rsa", "id_ed25519"]
+  },
+  "registerCommands": true,
+  "renderer": "default",
+  "rendererOptions": {
+    "showModel": true,
+    "showContext": true,
+    "showThinking": false,
+    "compactTools": false
+  },
+  "personaFile": "./optional-persona.md",
+  "systemPromptAppend": "You are Piri, a helpful assistant in a Discord Guild. Always be short and to the point. No fillers. No explanations. No extra words. No extra sentences. No extra paragraphs. No extra lines. No extra spaces. No extra anything. Pure kindness and carefulness with joy. Always reply in the language of the request.",
+  "thinkingLevel": "off",
+  "toolMode": "coding"
+}

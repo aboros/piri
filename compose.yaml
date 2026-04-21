@@ -1,0 +1,19 @@
+# Multi-instance: set COMPOSE_PROJECT_NAME or `docker compose -p <name>`.
+# Optional: PIRI_ENV_FILE, PIRI_WORKSPACE, PIRI_CONFIG, PIRI_PI_CONFIG, PIGUILD_REPO, PIGUILD_REF.
+services:
+  piguild:
+    build:
+      context: .
+      args:
+        PIGUILD_REPO: ${PIGUILD_REPO:-https://github.com/aboros/piguild.git}
+        PIGUILD_REF: ${PIGUILD_REF:-main}
+    restart: unless-stopped
+    env_file:
+      - ${PIRI_ENV_FILE:-./config/.env}
+    environment:
+      - PIGUILD_CONFIG=/app/config/piguild.config.json
+    volumes:
+      - ${PIRI_WORKSPACE:-./workspace}:/workspace:rw
+      - ${PIRI_CONFIG:-./config}:/app/config:rw
+      - ${PIRI_PI_CONFIG:-./pi-config}:/root/.pi:rw
+    # No port exposure needed — bot uses outbound Discord WebSocket only
